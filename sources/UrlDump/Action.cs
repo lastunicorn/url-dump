@@ -14,6 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
@@ -63,7 +64,10 @@ namespace DustInTheWind.UrlDump
                     return;
 
                 Stopwatch stopwatch = Stopwatch.StartNew();
-                
+
+                int cursorTop = Console.CursorTop;
+
+                progressBar.LabelText = $"Waiting {totalMilliseconds,6}ms";
                 progressBar.Display();
 
                 while (stopwatch.ElapsedMilliseconds < e.Milliseconds)
@@ -73,16 +77,19 @@ namespace DustInTheWind.UrlDump
                 }
 
                 progressBar.Done();
+
+                Console.SetCursorPosition(0, cursorTop);
+                Console.Write(new string(' ', 80));
+                Console.SetCursorPosition(0, cursorTop);
             });
         }
 
         private void HandleDownloadingFile(object sender, DownloadFileEventHandler e)
         {
             progressBarTask.Wait();
-            //progressBar.Done();
 
             spinner.Text = "[Downloading] " + e.SourceUrl;
-            spinner.Start();
+            spinner.Display();
         }
 
         private void HandleDownloadedFile(object sender, DownloadFileEventHandler e)
