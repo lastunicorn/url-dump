@@ -1,44 +1,84 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Diagnostics;
+using System.Threading;
+using System.Threading.Tasks;
+using DustInTheWind.ConsoleTools;
+using DustInTheWind.ConsoleTools.Spinners;
+using DustInTheWind.ConsoleTools.Spinners.Templates;
 using UrlDump.RetrievingFiles;
 
 namespace UrlDump
 {
     internal class Action
     {
+        private readonly Spinner spinner = new Spinner(new StickTemplate());
+        private readonly ProgressBar progressBar = new ProgressBar();
+        private Task progressBarTask;
+
         public void Execute()
         {
-            IEnumerable<TaskInfo> taskInfos = CreateTasks();
-            IEnumerable<Dumper> dumpers = GetDumpers(taskInfos);
-            
+            IEnumerable<Dumper> dumpers = CreateTasks();
+
             foreach (Dumper dumper in dumpers)
             {
-                dumper.Run();
+                dumper.StartSleep += HandleDumperStartSleep;
+                dumper.DownloadingFile += HandleDownloadingFile;
+                dumper.DownloadedFile += HandleDownloadedFile;
+
+                try
+                {
+                    dumper.Run();
+                }
+                finally
+                {
+                    dumper.DownloadingFile -= HandleDownloadingFile;
+                    dumper.DownloadedFile -= HandleDownloadedFile;
+                }
             }
         }
 
-        private static IEnumerable<Dumper> GetDumpers(IEnumerable<TaskInfo> taskInfos)
+        private void HandleDumperStartSleep(object sender, StartSleepEventHandler e)
         {
-            IEnumerable<Dumper> dumpers = taskInfos
-                .Select(x =>
+            progressBarTask = Task.Run(() =>
+            {
+                int totalMilliseconds = e.Milliseconds;
+
+                if (totalMilliseconds < 1000)
+                    return;
+
+                Stopwatch stopwatch = Stopwatch.StartNew();
+                
+                progressBar.Display();
+
+                while (stopwatch.ElapsedMilliseconds < e.Milliseconds)
                 {
-                    Dumper dumper = new Dumper(x);
-                    dumper.DownloadingFile += HandleDownloadingFile;
+                    progressBar.Value = (int)(stopwatch.ElapsedMilliseconds * 100 / totalMilliseconds);
+                    Thread.Sleep(100);
+                }
 
-                    return dumper;
-                });
-            return dumpers;
+                progressBar.Done();
+            });
         }
 
-        private static void HandleDownloadingFile(object sender, DownloadingFileEventHandler e)
+        private void HandleDownloadingFile(object sender, DownloadFileEventHandler e)
         {
-            Console.WriteLine("[Downloading] " + e.SourceUrl);
+            progressBarTask.Wait();
+            //progressBar.Done();
+
+            spinner.Text = "[Downloading] " + e.SourceUrl;
+            spinner.Start();
         }
 
-        private static IEnumerable<TaskInfo> CreateTasks()
+        private void HandleDownloadedFile(object sender, DownloadFileEventHandler e)
         {
-            //return new TaskInfo
+            spinner.Stop();
+            CustomConsole.WriteLineSuccess(" [Done]");
+        }
+
+        private static IEnumerable<Dumper> CreateTasks()
+        {
+            //return new Dumper
             //{
             //    UrlTemplate = "http://krazydad.com/slitherlink/sfiles/sl_penrose_b{0:000}.pdf",
             //    DestinationDirectory = @"c:\temp\penrose",
@@ -46,7 +86,7 @@ namespace UrlDump
             //    EndIndex = 20
             //};
 
-            //return new TaskInfo
+            //return new Dumper
             //{
             //    UrlTemplate = "http://krazydad.com/slitherlink/sfiles/sl_altair_b{0:000}.pdf",
             //    DestinationDirectory = @"c:\temp\altair",
@@ -54,7 +94,7 @@ namespace UrlDump
             //    EndIndex = 100
             //};
 
-            //return new TaskInfo
+            //return new Dumper
             //{
             //    UrlTemplate = "http://krazydad.com/slitherlink/sfiles/sl_cairo_b{0:000}.pdf",
             //    DestinationDirectory = @"c:\temp\cairo",
@@ -62,7 +102,7 @@ namespace UrlDump
             //    EndIndex = 100
             //};
 
-            //return new TaskInfo
+            //return new Dumper
             //{
             //    UrlTemplate = "http://krazydad.com/slitherlink/sfiles/sl_laves_b{0:000}.pdf",
             //    DestinationDirectory = @"c:\temp\laves",
@@ -70,7 +110,7 @@ namespace UrlDump
             //    EndIndex = 100
             //};
 
-            //new TaskInfo
+            //new Dumper
             //{
             //    UrlTemplate = "http://krazydad.com/slitherlink/sfiles/sl_rhomboid_b{0:000}.pdf",
             //    DestinationDirectory = @"c:\temp\rhomboid",
@@ -80,21 +120,21 @@ namespace UrlDump
 
             //return new[]
             //{
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "http://krazydad.com/slitherlink/sfiles/sl_snowflake_b{0:000}.pdf",
             //        DestinationDirectory = @"c:\temp\snowflake",
             //        StartIndex = 2,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "http://krazydad.com/slitherlink/sfiles/sl_snubsquare_b{0:000}.pdf",
             //        DestinationDirectory = @"c:\temp\snubsquare",
             //        StartIndex = 2,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "http://krazydad.com/slitherlink/sfiles/sl_variety_b{0:000}.pdf",
             //        DestinationDirectory = @"c:\temp\variety",
@@ -109,35 +149,35 @@ namespace UrlDump
 
             //return new[]
             //{
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_6x6_v1_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\6x6 - vol01",
             //        StartIndex = 1,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_6x6_v2_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\6x6 - vol02",
             //        StartIndex = 1,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_6x6_v3_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\6x6 - vol03",
             //        StartIndex = 1,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_6x6_v4_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\6x6 - vol04",
             //        StartIndex = 1,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_6x6_v5_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\6x6 - vol05",
@@ -146,35 +186,35 @@ namespace UrlDump
             //    },
 
 
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_8x8_v1_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\8x8 - vol01",
             //        StartIndex = 1,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_8x8_v2_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\8x8 - vol02",
             //        StartIndex = 1,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_8x8_v3_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\8x8 - vol03",
             //        StartIndex = 1,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_8x8_v4_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\8x8 - vol04",
             //        StartIndex = 1,
             //        EndIndex = 100
             //    },
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_8x8_v5_4pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\8x8 - vol05",
@@ -185,7 +225,7 @@ namespace UrlDump
 
             //return new[]
             //{
-            //    new TaskInfo
+            //    new Dumper
             //    {
             //        UrlTemplate = "https://krazydad.com/battleships/sfiles/BSHIPS_10x10_v1_2pp_b{0}.pdf",
             //        DestinationDirectory = @"c:\temp\battleships\10x10 - vol01",
@@ -196,10 +236,24 @@ namespace UrlDump
 
             return new[]
             {
-                new TaskInfo
+                new Dumper
                 {
                     UrlTemplate = "https://krazydad.com/slitherlink/sfiles/sl_d1_07x07_b{0:000}.pdf",
                     DestinationDirectory = @"c:\temp\slitherlinks\intermediate\7x7",
+                    StartIndex = 1,
+                    EndIndex = 400
+                },
+                new Dumper
+                {
+                    UrlTemplate = "https://krazydad.com/slitherlink/sfiles/sl_d1_10x10_b{0:000}.pdf",
+                    DestinationDirectory = @"c:\temp\slitherlinks\intermediate\10x10",
+                    StartIndex = 1,
+                    EndIndex = 400
+                },
+                new Dumper
+                {
+                    UrlTemplate = "https://krazydad.com/slitherlink/sfiles/sl_d1_20x20_b{0:000}.pdf",
+                    DestinationDirectory = @"c:\temp\slitherlinks\intermediate\20x20",
                     StartIndex = 1,
                     EndIndex = 400
                 }

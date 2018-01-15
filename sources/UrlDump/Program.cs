@@ -7,16 +7,25 @@ namespace UrlDump
     {
         private static void Main(string[] args)
         {
-            Console.WriteLine("UrlDump");
-            Console.WriteLine();
+            try
+            {
+                Console.WriteLine("UrlDump");
+                Console.WriteLine();
 
-            Action action = new Action();
-            action.Execute();
+                Action action = new Action();
+                action.Execute();
 
-            Console.WriteLine();
-            Console.WriteLine("Done!");
-
-            Pause.QuickPause();
+                Console.WriteLine();
+                Console.WriteLine("Done!");
+            }
+            catch (Exception ex)
+            {
+                CustomConsole.WriteError(ex);
+            }
+            finally
+            {
+                Pause.QuickPause();
+            }
         }
     }
 }

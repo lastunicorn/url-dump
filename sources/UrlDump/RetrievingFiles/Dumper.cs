@@ -7,73 +7,90 @@ using System.Threading;
 
 namespace UrlDump.RetrievingFiles
 {
-    internal class Dumper : IDisposable
+    internal class Dumper
     {
-        private readonly TaskInfo taskInfo;
-        private readonly WebClient webClient;
-        private bool disposed;
+        public string UrlTemplate { get; set; }
+        public string DestinationDirectory { get; set; }
+        public int StartIndex { get; set; }
+        public int EndIndex { get; set; }
 
-        public EventHandler<DownloadingFileEventHandler> DownloadingFile;
+        public event EventHandler<StartSleepEventHandler> StartSleep;
 
-        private void OnDownloadingFile(DownloadingFileEventHandler e)
-        {
-            DownloadingFile?.Invoke(this, e);
-        }
-
-        public Dumper(TaskInfo taskInfo)
-        {
-            if (taskInfo == null) throw new ArgumentNullException(nameof(taskInfo));
-
-            this.taskInfo = taskInfo;
-
-            webClient = new WebClient();
-        }
+        public event EventHandler<DownloadFileEventHandler> DownloadingFile;
+        public event EventHandler<DownloadFileEventHandler> DownloadedFile;
 
         public void Run()
         {
-            if (!Directory.Exists(taskInfo.DestinationDirectory))
-                Directory.CreateDirectory(taskInfo.DestinationDirectory);
+            if (!Directory.Exists(DestinationDirectory))
+                Directory.CreateDirectory(DestinationDirectory);
 
-            List<int> indexes = Enumerable.Range(taskInfo.StartIndex, taskInfo.EndIndex - taskInfo.StartIndex + 1)
+            List<int> indexes = Enumerable.Range(StartIndex, EndIndex - StartIndex + 1)
                 .ToList();
 
             indexes.Shuffle();
 
             Random random = new Random();
-            
-            foreach (int i in indexes)
+
+            using (WebClient webClient = new WebClient())
             {
-                Thread.Sleep(random.Next(10000, 20000));
+                foreach (int i in indexes)
+                {
+                    string url = CreateUrl(i);
+                    string destinationFilePath = GetDestinationFilePath(url);
 
-                string url = CreateUrl(i);
-                string destinationFilePath = GetDestinationFilePath(url);
+                    if (File.Exists(destinationFilePath))
+                        continue;
 
-                var eventArgs = new DownloadingFileEventHandler(url, destinationFilePath);
-                OnDownloadingFile(eventArgs);
+                    int millisecondsTimeout = random.Next(20000, 30000);
 
-                webClient.DownloadFile(url, destinationFilePath);
+                    OnStartSleep(new StartSleepEventHandler(millisecondsTimeout));
+
+                    Thread.Sleep(millisecondsTimeout);
+
+                    DownloadFileEventHandler eventArgs = new DownloadFileEventHandler(url, destinationFilePath);
+                    OnDownloadingFile(eventArgs);
+
+                    webClient.DownloadFile(url, destinationFilePath);
+
+                    OnDownloadedFile(eventArgs);
+                }
             }
         }
 
         private string GetDestinationFilePath(string url)
         {
             string fileName = Path.GetFileName(url);
-            return Path.Combine(taskInfo.DestinationDirectory, fileName);
+            return Path.Combine(DestinationDirectory, fileName);
         }
 
         private string CreateUrl(int i)
         {
-            return string.Format(taskInfo.UrlTemplate, i);
+            return string.Format(UrlTemplate, i);
         }
 
-        public void Dispose()
+        private void OnDownloadingFile(DownloadFileEventHandler e)
         {
-            if (disposed)
-                return;
+            DownloadingFile?.Invoke(this, e);
+        }
 
-            webClient.Dispose();
+        protected virtual void OnDownloadedFile(DownloadFileEventHandler e)
+        {
+            DownloadedFile?.Invoke(this, e);
+        }
 
-            disposed = true;
+        protected virtual void OnStartSleep(StartSleepEventHandler e)
+        {
+            StartSleep?.Invoke(this, e);
+        }
+    }
+
+    internal class StartSleepEventHandler : EventArgs
+    {
+        public int Milliseconds { get; }
+
+        public StartSleepEventHandler(int milliseconds)
+        {
+            Milliseconds = milliseconds;
         }
     }
 }

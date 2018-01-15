@@ -2,12 +2,12 @@
 
 namespace UrlDump.RetrievingFiles
 {
-    internal class DownloadingFileEventHandler : EventArgs
+    internal class DownloadFileEventHandler : EventArgs
     {
         public string SourceUrl { get; }
         public string DestinationFilePath { get; }
 
-        public DownloadingFileEventHandler(string sourceUrl, string destinationFilePath)
+        public DownloadFileEventHandler(string sourceUrl, string destinationFilePath)
         {
             SourceUrl = sourceUrl;
             DestinationFilePath = destinationFilePath;

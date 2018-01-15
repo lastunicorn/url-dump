@@ -47,12 +47,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Action.cs" />
-    <Compile Include="RetrievingFiles\DownloadingFileEventHandler.cs" />
+    <Compile Include="RetrievingFiles\DownloadFileEventHandler.cs" />
     <Compile Include="RetrievingFiles\Dumper.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RetrievingFiles\ListExtensions.cs" />
-    <Compile Include="RetrievingFiles\TaskInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
