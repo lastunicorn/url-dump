@@ -1,0 +1,22 @@
+﻿{
+  "tasks": [
+    {
+      "urlTemplate": "https://krazydad.com/slitherlink/sfiles/sl_d1_07x07_b{0:000}.pdf",
+      "destinationDirectory": "c:\\temp\\slitherlinks\\intermediate\\7x7",
+      "startIndex": 1,
+      "endIndex": 400
+    },
+    {
+      "urlTemplate": "https://krazydad.com/slitherlink/sfiles/sl_d1_10x10_b{0:000}.pdf",
+      "destinationDirectory": "c:\\temp\\slitherlinks\\intermediate\\10x10",
+      "startIndex": 1,
+      "endIndex": 400
+    },
+    {
+      "urlTemplate": "https://krazydad.com/slitherlink/sfiles/sl_d1_20x20_b{0:000}.pdf",
+      "destinationDirectory": "c:\\temp\\slitherlinks\\intermediate\\20x20",
+      "startIndex": 1,
+      "endIndex": 400
+    }
+  ]
+}
