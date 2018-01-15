@@ -1,0 +1,9 @@
+UrlDump
+-------
+
+it is a comand line tool that downloads files from a web location.
+
+the files are downloaded in a loop, using a base url template into which is replaced a numeric value.
+a different incremeted integer is used for each step.
+
+currently the url template is hard-coded, but it can be easily changed to be read from an exterior source (config file, command line argument, etc.
