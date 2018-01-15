@@ -95,7 +95,7 @@ namespace DustInTheWind.UrlDump
         private void HandleDownloadedFile(object sender, DownloadFileEventHandler e)
         {
             spinner.Stop();
-            CustomConsole.WriteLineSuccess(" [Done]");
+            CustomConsole.WriteLineSuccess("[Done]");
         }
 
         private static IEnumerable<Dumper> CreateTasks()
