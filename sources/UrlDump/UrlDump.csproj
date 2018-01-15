@@ -7,8 +7,8 @@
     <ProjectGuid>{D3A13B1E-A80D-4EFF-908D-BA9E42B52DBE}</ProjectGuid>
     <OutputType>Exe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>UrlDump</RootNamespace>
-    <AssemblyName>UrlDump</AssemblyName>
+    <RootNamespace>DustInTheWind.UrlDump</RootNamespace>
+    <AssemblyName>DustInTheWind.UrlDump</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
@@ -39,11 +39,6 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Action.cs" />
