@@ -30,6 +30,9 @@ namespace DustInTheWind.UrlDump.RetrievingFiles
         public int StartIndex { get; set; }
         public int EndIndex { get; set; }
 
+        public int MinSleep { get; set; } = 10000;
+        public int MaxSleep { get; set; } = 60000;
+
         public event EventHandler<StartSleepEventHandler> StartSleep;
 
         public event EventHandler<DownloadFileEventHandler> DownloadingFile;
@@ -57,7 +60,7 @@ namespace DustInTheWind.UrlDump.RetrievingFiles
                     if (File.Exists(destinationFilePath))
                         continue;
 
-                    int millisecondsTimeout = random.Next(20000, 30000);
+                    int millisecondsTimeout = random.Next(MinSleep, MaxSleep);
 
                     OnStartSleep(new StartSleepEventHandler(millisecondsTimeout));
 

@@ -29,7 +29,12 @@ namespace DustInTheWind.UrlDump
                 CustomConsole.WriteLine();
 
                 Action action = new Action();
-                action.Execute();
+
+                string fileName = args != null && args.Length > 0
+                    ? args[0]
+                    : null;
+
+                action.Execute(fileName);
 
                 CustomConsole.WriteLine();
                 CustomConsole.WriteLineSuccess("All Done!");

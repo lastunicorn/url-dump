@@ -31,26 +31,45 @@ namespace DustInTheWind.UrlDump
         private readonly Spinner spinner = new Spinner(new StickTemplate());
         private readonly ProgressBar progressBar = new ProgressBar();
         private Task progressBarTask;
+        private readonly LogFile logFile;
 
-        public void Execute()
+        public Action()
         {
-            IEnumerable<Dumper> dumpers = CreateTasks();
+            logFile = new LogFile();
+        }
 
-            foreach (Dumper dumper in dumpers)
+        public void Execute(string fileName)
+        {
+            try
             {
-                dumper.StartSleep += HandleDumperStartSleep;
-                dumper.DownloadingFile += HandleDownloadingFile;
-                dumper.DownloadedFile += HandleDownloadedFile;
+                DumperProvider dumperProvider = new DumperProvider
+                {
+                    FileName = fileName
+                };
 
-                try
+                IEnumerable<Dumper> dumpers = dumperProvider.GetDumpers();
+
+                foreach (Dumper dumper in dumpers)
                 {
-                    dumper.Run();
+                    dumper.StartSleep += HandleDumperStartSleep;
+                    dumper.DownloadingFile += HandleDownloadingFile;
+                    dumper.DownloadedFile += HandleDownloadedFile;
+
+                    try
+                    {
+                        dumper.Run();
+                    }
+                    finally
+                    {
+                        dumper.DownloadingFile -= HandleDownloadingFile;
+                        dumper.DownloadedFile -= HandleDownloadedFile;
+                    }
                 }
-                finally
-                {
-                    dumper.DownloadingFile -= HandleDownloadingFile;
-                    dumper.DownloadedFile -= HandleDownloadedFile;
-                }
+            }
+            catch (Exception ex)
+            {
+                logFile.Write(ex);
+                throw;
             }
         }
 
@@ -96,16 +115,7 @@ namespace DustInTheWind.UrlDump
         {
             spinner.Stop();
             CustomConsole.WriteLineSuccess("[Done]");
-        }
-
-        private static IEnumerable<Dumper> CreateTasks()
-        {
-            DumperProvider dumperProvider = new DumperProvider
-            {
-                FileName = "dumpers.json"
-            };
-
-            return dumperProvider.GetDumpers();
+            logFile.Write(string.Format("Downloaded file: {0} -> {1}", e.SourceUrl, e.DestinationFilePath));
         }
     }
 }

@@ -49,6 +49,7 @@
     <Compile Include="DumperProvider.cs" />
     <Compile Include="Files\Task.cs" />
     <Compile Include="Files\Project.cs" />
+    <Compile Include="LogFile.cs" />
     <Compile Include="RetrievingFiles\DownloadFileEventHandler.cs" />
     <Compile Include="RetrievingFiles\Dumper.cs" />
     <Compile Include="Program.cs" />
@@ -58,7 +59,7 @@
   <ItemGroup>
     <None Include="App.config" />
     <None Include="packages.config" />
-    <None Include="project.json">
+    <None Include="krazydad.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

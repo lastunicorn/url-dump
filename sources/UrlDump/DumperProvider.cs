@@ -184,44 +184,30 @@ namespace DustInTheWind.UrlDump
             //    }
             //};
 
-            string json = File.ReadAllText("project.json");
+            string json = File.ReadAllText(FileName);
             Project project = JsonConvert.DeserializeObject<Project>(json);
+
+            string baseDirectory = project.BaseDirectory;
 
             foreach (Task task in project.Tasks)
             {
+                string destinationDirectory;
+
+                if (Path.IsPathRooted(task.DestinationDirectory))
+                    destinationDirectory = task.DestinationDirectory;
+                else if (baseDirectory != null)
+                    destinationDirectory = Path.Combine(baseDirectory, task.DestinationDirectory);
+                else
+                    destinationDirectory = task.DestinationDirectory;
+
                 yield return new Dumper
                 {
                     UrlTemplate = task.UrlTemplate,
                     StartIndex = task.StartIndex,
                     EndIndex = task.EndIndex,
-                    DestinationDirectory = task.DestinationDirectory
+                    DestinationDirectory = destinationDirectory
                 };
             }
-
-            //return new[]
-            //{
-            //    new Dumper
-            //    {
-            //        UrlTemplate = "https://krazydad.com/slitherlink/sfiles/sl_d1_07x07_b{0:000}.pdf",
-            //        DestinationDirectory = @"c:\temp\slitherlinks\intermediate\7x7",
-            //        StartIndex = 1,
-            //        EndIndex = 400
-            //    },
-            //    new Dumper
-            //    {
-            //        UrlTemplate = "https://krazydad.com/slitherlink/sfiles/sl_d1_10x10_b{0:000}.pdf",
-            //        DestinationDirectory = @"c:\temp\slitherlinks\intermediate\10x10",
-            //        StartIndex = 1,
-            //        EndIndex = 400
-            //    },
-            //    new Dumper
-            //    {
-            //        UrlTemplate = "https://krazydad.com/slitherlink/sfiles/sl_d1_20x20_b{0:000}.pdf",
-            //        DestinationDirectory = @"c:\temp\slitherlinks\intermediate\20x20",
-            //        StartIndex = 1,
-            //        EndIndex = 400
-            //    }
-            //};
         }
     }
 }
