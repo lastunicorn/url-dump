@@ -15,5 +15,11 @@ namespace DustInTheWind.UrlDump.Files
 
         [JsonProperty]
         public int EndIndex { get; set; }
+
+        [JsonProperty]
+        public int MinSleep { get; set; }
+
+        [JsonProperty]
+        public int MaxSleep { get; set; }
     }
 }

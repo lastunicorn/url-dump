@@ -205,7 +205,9 @@ namespace DustInTheWind.UrlDump
                     UrlTemplate = task.UrlTemplate,
                     StartIndex = task.StartIndex,
                     EndIndex = task.EndIndex,
-                    DestinationDirectory = destinationDirectory
+                    DestinationDirectory = destinationDirectory,
+                    MinSleep = task.MinSleep,
+                    MaxSleep = task.MaxSleep
                 };
             }
         }

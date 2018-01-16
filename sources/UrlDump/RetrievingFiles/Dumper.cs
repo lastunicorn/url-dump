@@ -30,8 +30,8 @@ namespace DustInTheWind.UrlDump.RetrievingFiles
         public int StartIndex { get; set; }
         public int EndIndex { get; set; }
 
-        public int MinSleep { get; set; } = 10000;
-        public int MaxSleep { get; set; } = 60000;
+        public int MinSleep { get; set; }
+        public int MaxSleep { get; set; }
 
         public event EventHandler<StartSleepEventHandler> StartSleep;
 
@@ -40,6 +40,9 @@ namespace DustInTheWind.UrlDump.RetrievingFiles
 
         public void Run()
         {
+            if (MinSleep < 0 || MaxSleep < 0 || MinSleep > MaxSleep)
+                throw new ApplicationException("Invalid MinSleep and/or MaxSleep values.");
+
             if (!Directory.Exists(DestinationDirectory))
                 Directory.CreateDirectory(DestinationDirectory);
 
@@ -60,11 +63,8 @@ namespace DustInTheWind.UrlDump.RetrievingFiles
                     if (File.Exists(destinationFilePath))
                         continue;
 
-                    int millisecondsTimeout = random.Next(MinSleep, MaxSleep);
-
-                    OnStartSleep(new StartSleepEventHandler(millisecondsTimeout));
-
-                    Thread.Sleep(millisecondsTimeout);
+                    if (MinSleep > 0 || MaxSleep > 0)
+                        Sleep(random);
 
                     DownloadFileEventHandler eventArgs = new DownloadFileEventHandler(url, destinationFilePath);
                     OnDownloadingFile(eventArgs);
@@ -74,6 +74,15 @@ namespace DustInTheWind.UrlDump.RetrievingFiles
                     OnDownloadedFile(eventArgs);
                 }
             }
+        }
+
+        private void Sleep(Random random)
+        {
+            int millisecondsTimeout = random.Next(MinSleep, MaxSleep);
+
+            OnStartSleep(new StartSleepEventHandler(millisecondsTimeout));
+
+            Thread.Sleep(millisecondsTimeout);
         }
 
         private string GetDestinationFilePath(string url)
@@ -100,16 +109,6 @@ namespace DustInTheWind.UrlDump.RetrievingFiles
         protected virtual void OnStartSleep(StartSleepEventHandler e)
         {
             StartSleep?.Invoke(this, e);
-        }
-    }
-
-    internal class StartSleepEventHandler : EventArgs
-    {
-        public int Milliseconds { get; }
-
-        public StartSleepEventHandler(int milliseconds)
-        {
-            Milliseconds = milliseconds;
         }
     }
 }

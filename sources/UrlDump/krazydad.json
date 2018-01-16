@@ -1,5 +1,7 @@
 ﻿{
   "baseDirectory": "c:\\temp\\",
+  "minSleep": 10000,
+  "maxSleep": 60000,
   "tasks": [
     {
       "urlTemplate": "https://krazydad.com/slitherlink/sfiles/sl_d2_07x07_b{0:000}.pdf",
