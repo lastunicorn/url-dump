@@ -17,11 +17,11 @@
 
     <ItemGroup>
         <ProjectReference Include="..\UrlDump.Adapters.LogAccess\UrlDump.Adapters.LogAccess.csproj" />
-        <ProjectReference Include="..\UrlDump.DataAccess\UrlDump.Adapters.DataAccess.csproj" />
+        <ProjectReference Include="..\UrlDump.Adapters.DataAccess\UrlDump.Adapters.DataAccess.csproj" />
         <ProjectReference Include="..\UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj" />
         <ProjectReference Include="..\UrlDump.Ports.WebAccess\UrlDump.Ports.WebAccess.csproj" />
         <ProjectReference Include="..\UrlDump.Presentation\UrlDump.Presentation.csproj" />
-        <ProjectReference Include="..\UrlDump.WebAccess\UrlDump.Adapters.WebAccess.csproj" />
+        <ProjectReference Include="..\UrlDump.Adapters.WebAccess\UrlDump.Adapters.WebAccess.csproj" />
     </ItemGroup>
 
     <ItemGroup>
