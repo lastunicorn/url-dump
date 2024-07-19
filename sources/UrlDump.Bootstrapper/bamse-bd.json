@@ -1,0 +1,109 @@
+﻿{
+    "baseDirectory": "c:\\temp\\mickey mouse",
+    "minSleep": 100,
+    "maxSleep": 200,
+    "tasks": [
+
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1992/1/Bamse-1992-01-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1992\\Bamse - 1992 - 01",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1993/1/Bamse-1993-01-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1993\\Bamse - 1993 - 01",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1993/2/Bamse-1993-02-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1993\\Bamse - 1993 - 02",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1993/3/Bamse-1993-03-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1993\\Bamse - 1993 - 03",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1993/4/Bamse-1993-04-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1993\\Bamse - 1993 - 04",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1994/1/Bamse-1994-01-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1994\\Bamse - 1994 - 01",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1994/2/Bamse-1994-02-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1994\\Bamse - 1994 - 02",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1994/3/Bamse-1994-03-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1994\\Bamse - 1994 - 03",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1994/4/Bamse-1994-04-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1994\\Bamse - 1994 - 04",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1994/5/Bamse-1994-05-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1994\\Bamse - 1994 - 05",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1995/1/Bamse-1995-01-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1995\\Bamse - 1995 - 01",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1995/2/Bamse-1995-02-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1995\\Bamse - 1995 - 02",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1995/3/Bamse-1995-03-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1995\\Bamse - 1995 - 03",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1995/4/Bamse-1995-04-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1995\\Bamse - 1995 - 04",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1995/5/Bamse-1995-05-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1995\\Bamse - 1995 - 05",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/bamse/1996/1/Bamse-1996-01-{0:00}-large.jpg",
+            "destinationDirectory": "Bamse - 1996\\Bamse - 1996 - 01",
+            "startIndex": 1,
+            "endIndex": 100
+        }
+
+    ]
+}

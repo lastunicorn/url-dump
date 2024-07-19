@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AssemblyName>DustInTheWind.UrlDump.DataAccess</AssemblyName>
+        <RootNamespace>DustInTheWind.UrlDump.DataAccess</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\UrlDump.Domain\UrlDump.Domain.csproj" />
+        <ProjectReference Include="..\UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj" />
+    </ItemGroup>
+
+</Project>

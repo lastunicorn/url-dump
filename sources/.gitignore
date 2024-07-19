@@ -1,6 +1,9 @@
+.vs/
 bin/
 obj/
-*.suo
-*.user
 packages/
-*.TMP
+*.user
+*.suo
+*.db
+publish/
+TestResults/

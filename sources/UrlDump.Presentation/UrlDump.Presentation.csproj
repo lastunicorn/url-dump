@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AssemblyName>DustInTheWind.UrlDump.Presentation</AssemblyName>
+        <RootNamespace>DustInTheWind.UrlDump.Presentation</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="ConsoleTools" Version="1.1.1" />
+        <PackageReference Include="ConsoleTools.Commando" Version="2.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\UrlDump.Application\UrlDump.Application.csproj" />
+    </ItemGroup>
+
+</Project>

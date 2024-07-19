@@ -1,0 +1,8 @@
+{
+    "profiles": {
+      "UrlDump.Bootstrapper": {
+        "commandName": "Project",
+        "commandLineArgs": " -- kd-variety-slitherlink.json"
+      }
+    }
+}

@@ -33,7 +33,7 @@ namespace DustInTheWind.UrlDump
         private Task progressBarTask;
         private readonly LogFile logFile;
 
-        public Action()
+        public Action(IProjectRepository )
         {
             logFile = new LogFile();
         }

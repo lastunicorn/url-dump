@@ -1,0 +1,244 @@
+﻿{
+    "baseDirectory": "c:\\temp\\mickey mouse",
+    "minSleep": 100,
+    "maxSleep": 200,
+    "tasks": [
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/[YEAR]/[NUMBER-1]/Mickey-Mouse-[YEAR]-[NUMBER-2]-[PAGE]-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1991\\Mickey Mouse - 1991 - 01",
+            "iterators": [
+                {
+                    "parameter": "[YEAR]",
+                    "values": [
+                        {
+                            "value": "1991",
+                            "iterators": [
+                                {
+                                    "parameter": [] 
+                                }
+                            ]
+                        }
+                    ] 
+                }
+            ] ,
+            "iterators2": [
+                {
+                    "parameters": [
+                        {
+                            "name": "[NUMBER-1]",
+                            "startIndex": 1,
+                            "endIndex": 3
+                        },
+                        {
+                            "name": "[NUMBER-2]",
+                            "startIndex": 1,
+                            "endIndex": 3
+                        },
+                        {
+                            "name": "[PAGE]",
+                            "startIndex": 1,
+                            "endIndex": 100
+                        }
+                    ]
+                }
+            ] 
+            
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1991/2/Mickey-Mouse-1991-02-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1991\\MickeyMouse - 1991 - 02",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1991/3/Mickey-Mouse-1991-03-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1991\\MickeyMouse - 1991 - 03",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1992/1/Mickey-Mouse-1992-01-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1992\\MickeyMouse - 1992 - 01",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1992/2/Mickey-Mouse-1992-02-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1992\\MickeyMouse - 1992 - 02",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1992/3/Mickey-Mouse-1992-03-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1992\\MickeyMouse - 1992 - 03",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1992/4/Mickey-Mouse-1992-04-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1992\\MickeyMouse - 1992 - 05",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1992/6/Mickey-Mouse-1992-06-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1992\\MickeyMouse - 1992 - extra",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/1/Mickey-Mouse-1993-01-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 01",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/2/Mickey-Mouse-1993-02-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 02",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/3/Mickey-Mouse-1993-03-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 03",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/4/Mickey-Mouse-1993-04-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 04",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/5/Mickey-Mouse-1993-05-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 05",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/6/Mickey-Mouse-1993-06-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 06",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/7/Mickey-Mouse-1993-07-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 07",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/8/Mickey-Mouse-1993-08-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 08",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/9/Mickey-Mouse-1993-09-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 09",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/10/Mickey-Mouse-1993-10-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 10",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/11/Mickey-Mouse-1993-11-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 11",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1993/12/Mickey-Mouse-1993-12-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1993\\MickeyMouse - 1993 - 12",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/1/Mickey-Mouse-1994-01-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 01",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/2/Mickey-Mouse-1994-02-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 02",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/3/Mickey-Mouse-1994-03-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 03",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/4/Mickey-Mouse-1994-04-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 04",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/5/Mickey-Mouse-1994-05-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 05",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/6/Mickey-Mouse-1994-06-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 06",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/7/Mickey-Mouse-1994-07-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 07",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/8/Mickey-Mouse-1994-08-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 08",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/9/Mickey-Mouse-1994-09-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 09",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/10/Mickey-Mouse-1994-10-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 10",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/11/Mickey-Mouse-1994-11-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 11",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1994/12/Mickey-Mouse-1994-12-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1994\\MickeyMouse - 1994 - 12",
+            "startIndex": 1,
+            "endIndex": 100
+        },
+
+        {
+            "urlTemplate": "https://benzi-desenate.ro/pages/mickey/1995/1/Mickey-Mouse-1995-01-{0:00}-large.jpg",
+            "destinationDirectory": "MickeyMouse - 1995\\MickeyMouse - 1995 - 01",
+            "startIndex": 1,
+            "endIndex": 100
+        }
+    ]
+}

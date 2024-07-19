@@ -46,16 +46,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Action.cs" />
-    <Compile Include="DumperProvider.cs" />
-    <Compile Include="Files\Task.cs" />
-    <Compile Include="Files\Project.cs" />
     <Compile Include="LogFile.cs" />
-    <Compile Include="RetrievingFiles\DownloadFileEventHandler.cs" />
-    <Compile Include="RetrievingFiles\Dumper.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="RetrievingFiles\ListExtensions.cs" />
-    <Compile Include="RetrievingFiles\StartSleepEventHandler.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -64,6 +57,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AssemblyName>DustInTheWind.UrlDump.Adapters.LogAccess</AssemblyName>
+        <RootNamespace>DustInTheWind.UrlDump.Adapters.LogAccess</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\UrlDump.Ports.LogAccess\UrlDump.Ports.LogAccess.csproj" />
+    </ItemGroup>
+
+</Project>

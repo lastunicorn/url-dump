@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AssemblyName>DustInTheWind.UrlDump.Ports.DataAccess</AssemblyName>
+        <RootNamespace>DustInTheWind.UrlDump.Ports.DataAccess</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\UrlDump.Domain\UrlDump.Domain.csproj" />
+    </ItemGroup>
+
+</Project>

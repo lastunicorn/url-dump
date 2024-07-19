@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AssemblyName>DustInTheWind.UrlDump.Bootstrapper</AssemblyName>
+        <RootNamespace>DustInTheWind.UrlDump.Bootstrapper</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Autofac" Version="8.0.0" />
+        <PackageReference Include="ConsoleTools" Version="1.1.1" />
+        <PackageReference Include="ConsoleTools.Commando.Setup.Autofac" Version="2.0.0" />
+        <PackageReference Include="MediatR.Extensions.Autofac.DependencyInjection" Version="12.1.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\UrlDump.Adapters.LogAccess\UrlDump.Adapters.LogAccess.csproj" />
+        <ProjectReference Include="..\UrlDump.DataAccess\UrlDump.Adapters.DataAccess.csproj" />
+        <ProjectReference Include="..\UrlDump.Domain\UrlDump.Domain.csproj" />
+        <ProjectReference Include="..\UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj" />
+        <ProjectReference Include="..\UrlDump.Ports.WebAccess\UrlDump.Ports.WebAccess.csproj" />
+        <ProjectReference Include="..\UrlDump.Presentation\UrlDump.Presentation.csproj" />
+        <ProjectReference Include="..\UrlDump.WebAccess\UrlDump.Adapters.WebAccess.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="kd-binox.json">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="kd-slitherlink.json">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="kd-variety-slitherlink.json">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="tom-and-jerry-bd.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="flintstone-bd.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="asterix-bd.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="input2.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="mickey-mouse-dd.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="bamse-bd.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="mickey-mouse-bd.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+</Project>
