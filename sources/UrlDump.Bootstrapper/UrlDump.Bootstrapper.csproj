@@ -18,7 +18,6 @@
     <ItemGroup>
         <ProjectReference Include="..\UrlDump.Adapters.LogAccess\UrlDump.Adapters.LogAccess.csproj" />
         <ProjectReference Include="..\UrlDump.DataAccess\UrlDump.Adapters.DataAccess.csproj" />
-        <ProjectReference Include="..\UrlDump.Domain\UrlDump.Domain.csproj" />
         <ProjectReference Include="..\UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj" />
         <ProjectReference Include="..\UrlDump.Ports.WebAccess\UrlDump.Ports.WebAccess.csproj" />
         <ProjectReference Include="..\UrlDump.Presentation\UrlDump.Presentation.csproj" />

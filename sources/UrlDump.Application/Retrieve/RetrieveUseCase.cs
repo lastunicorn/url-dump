@@ -26,18 +26,6 @@ using MediatR;
 
 namespace DustInTheWind.UrlDump.Application.Retrieve;
 
-public class DumperObserver
-{
-    private readonly Dumper dumper;
-
-    public DumperObserver(Dumper dumper)
-    {
-        this.dumper = dumper ?? throw new ArgumentNullException(nameof(dumper));
-
-        //dumper
-    }
-}
-
 internal class RetrieveUseCase : IRequestHandler<RetrieveRequest>
 {
     private readonly IJobRepository jobRepository;
@@ -58,41 +46,33 @@ internal class RetrieveUseCase : IRequestHandler<RetrieveRequest>
     {
         try
         {
-            IEnumerable<Dumper> dumpers = jobRepository.GetAll(request.ConfigFileName)
-                .Select(x => new Dumper
-                {
-                    UrlTemplate = x.UrlTemplate,
-                    StartIndex = x.StartIndex,
-                    EndIndex = x.EndIndex,
-                    DestinationDirectory = x.DestinationDirectory,
-                    MinSleep = x.MinSleep,
-                    MaxSleep = x.MaxSleep
-                });
+            IEnumerable<Job> jobs = jobRepository.GetAll(request.ConfigFileName);
 
-            foreach (Dumper dumper in dumpers)
+            Dumper dumper = new()
             {
-                dumper.WebFileProvider = webFileProvider;
+                Jobs = jobs.ToList(),
+                WebFileProvider = webFileProvider
+            };
 
-                dumper.StartSleep += HandleDumperStartSleep;
-                dumper.DownloadingFile += HandleDownloadingFile;
-                dumper.DownloadedFile += HandleDownloadedFile;
-                dumper.SkipFile += HandleDumperSkipFile;
+            dumper.StartSleep += HandleDumperStartSleep;
+            dumper.DownloadingFile += HandleDownloadingFile;
+            dumper.DownloadedFile += HandleDownloadedFile;
+            dumper.SkipFile += HandleDumperSkipFile;
 
-                try
-                {
-                    dumper.Run();
-                }
-                catch (Exception ex)
-                {
-                    logFile.Write(ex);
-                }
-                finally
-                {
-                    dumper.StartSleep -= HandleDumperStartSleep;
-                    dumper.DownloadingFile -= HandleDownloadingFile;
-                    dumper.DownloadedFile -= HandleDownloadedFile;
-                    dumper.SkipFile -= HandleDumperSkipFile;
-                }
+            try
+            {
+                dumper.Run();
+            }
+            catch (Exception ex)
+            {
+                logFile.Write(ex);
+            }
+            finally
+            {
+                dumper.StartSleep -= HandleDumperStartSleep;
+                dumper.DownloadingFile -= HandleDownloadingFile;
+                dumper.DownloadedFile -= HandleDownloadedFile;
+                dumper.SkipFile -= HandleDumperSkipFile;
             }
         }
         catch (Exception ex)

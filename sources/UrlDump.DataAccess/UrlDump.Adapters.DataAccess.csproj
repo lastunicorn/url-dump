@@ -12,7 +12,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\UrlDump.Domain\UrlDump.Domain.csproj" />
         <ProjectReference Include="..\UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj" />
     </ItemGroup>
 

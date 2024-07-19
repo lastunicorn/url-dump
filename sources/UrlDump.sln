@@ -9,8 +9,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Adapters.DataAccess
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Application", "UrlDump.Application\UrlDump.Application.csproj", "{47EAA1DF-D32E-4018-AB59-8F454D7C5198}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Domain", "UrlDump.Domain\UrlDump.Domain.csproj", "{28F4801C-03AA-487E-A908-13592D9A7981}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Bootstrapper", "UrlDump.Bootstrapper\UrlDump.Bootstrapper.csproj", "{57247C91-1C0B-4456-8CF0-C00BA7DAEF08}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlDump.Presentation", "UrlDump.Presentation\UrlDump.Presentation.csproj", "{E0BE881D-4ED7-4A8A-81DC-E5CC7F453A0E}"
@@ -45,10 +43,6 @@ Global
 		{47EAA1DF-D32E-4018-AB59-8F454D7C5198}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{47EAA1DF-D32E-4018-AB59-8F454D7C5198}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{47EAA1DF-D32E-4018-AB59-8F454D7C5198}.Release|Any CPU.Build.0 = Release|Any CPU
-		{28F4801C-03AA-487E-A908-13592D9A7981}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{28F4801C-03AA-487E-A908-13592D9A7981}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{28F4801C-03AA-487E-A908-13592D9A7981}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{28F4801C-03AA-487E-A908-13592D9A7981}.Release|Any CPU.Build.0 = Release|Any CPU
 		{57247C91-1C0B-4456-8CF0-C00BA7DAEF08}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{57247C91-1C0B-4456-8CF0-C00BA7DAEF08}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{57247C91-1C0B-4456-8CF0-C00BA7DAEF08}.Release|Any CPU.ActiveCfg = Release|Any CPU

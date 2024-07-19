@@ -14,20 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-using Autofac;
 using DustInTheWind.ConsoleTools;
+using DustInTheWind.ConsoleTools.Commando;
 using DustInTheWind.ConsoleTools.Commando.Setup.Autofac;
 using DustInTheWind.ConsoleTools.Controls;
-using DustInTheWind.UrlDump.Adapters.LogAccess;
-using DustInTheWind.UrlDump.Application.Retrieve;
-using DustInTheWind.UrlDump.DataAccess;
-using DustInTheWind.UrlDump.Ports.DataAccess;
-using DustInTheWind.UrlDump.Ports.LogAccess;
-using DustInTheWind.UrlDump.Ports.WebAccess;
 using DustInTheWind.UrlDump.Presentation;
-using DustInTheWind.UrlDump.WebAccess;
-using MediatR.Extensions.Autofac.DependencyInjection;
-using MediatR.Extensions.Autofac.DependencyInjection.Builder;
 
 namespace DustInTheWind.UrlDump.Bootstrapper;
 
@@ -41,20 +32,9 @@ internal static class Program
             applicationHeader.Display();
 
             ConsoleTools.Commando.Application application = ApplicationBuilder.Create()
-                .ConfigureServices(containerBuilder =>
-                {
-                    containerBuilder.RegisterType<JobRepository>().As<IJobRepository>();
-                    containerBuilder.RegisterType<LogFile>().As<ILogFile>();
-                    containerBuilder.RegisterType<WebFileProvider>().As<IWebFileProvider>();
-
-                    containerBuilder.RegisterType<RetrieveFilesCommand>().AsSelf();
-
-                    MediatRConfiguration mediatRConfiguration = MediatRConfigurationBuilder.Create(typeof(RetrieveRequest).Assembly)
-                        .WithAllOpenGenericHandlerTypesRegistered()
-                        .Build();
-                    containerBuilder.RegisterMediatR(mediatRConfiguration);
-                })
+                .ConfigureServices(ServicesSetup.Run)
                 .RegisterCommandsFrom(typeof(RetrieveFilesCommand).Assembly)
+                .HandleExceptions(HandleApplicationException)
                 .Build();
 
             await application.RunAsync(args);
@@ -66,5 +46,10 @@ internal static class Program
         {
             CustomConsole.WriteError(ex);
         }
+    }
+
+    private static void HandleApplicationException(object sender, UnhandledApplicationExceptionEventArgs e)
+    {
+        CustomConsole.WriteError(e.Exception);
     }
 }

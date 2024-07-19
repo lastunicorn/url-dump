@@ -7,8 +7,4 @@
         <RootNamespace>DustInTheWind.UrlDump.Ports.DataAccess</RootNamespace>
     </PropertyGroup>
 
-    <ItemGroup>
-        <ProjectReference Include="..\UrlDump.Domain\UrlDump.Domain.csproj" />
-    </ItemGroup>
-
 </Project>

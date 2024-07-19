@@ -29,4 +29,11 @@ public class Job
     public int MinSleep { get; set; }
 
     public int MaxSleep { get; set; }
+
+    public bool AllowSleep => MinSleep > 0 && MinSleep < MaxSleep;
+
+    public IEnumerable<int> EnumerateIndexes()
+    {
+        return Enumerable.Range(StartIndex, EndIndex - StartIndex + 1);
+    }
 }
