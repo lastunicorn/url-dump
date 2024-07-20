@@ -13,9 +13,9 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace DustInTheWind.UrlDump.Domain.RetrievingFiles
+namespace DustInTheWind.UrlDump.Ports.UserAccess
 {
-    public class SkipFileEventArgs : EventArgs
+    public class SkipFileInfo
     {
         public string SourceUrl { get; init; }
 

@@ -20,7 +20,7 @@ using DustInTheWind.ConsoleTools.Commando.Setup.Autofac;
 using DustInTheWind.ConsoleTools.Controls;
 using DustInTheWind.UrlDump.Presentation;
 
-namespace DustInTheWind.UrlDump.Bootstrapper;
+namespace DustInTheWind.UrlDump;
 
 internal static class Program
 {

@@ -18,11 +18,11 @@ using DustInTheWind.UrlDump.Ports.LogAccess;
 
 namespace DustInTheWind.UrlDump.Adapters.LogAccess;
 
-public class LogFile : IDisposable, ILogFile
+public class Log : IDisposable, ILog
 {
     private readonly StreamWriter streamWriter;
 
-    public LogFile()
+    public Log()
     {
         string logFileName = string.Format("log - {0:yyyy MM dd HHmmss}.log", DateTime.Now);
         streamWriter = new StreamWriter(logFileName);

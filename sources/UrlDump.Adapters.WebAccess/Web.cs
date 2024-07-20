@@ -1,9 +1,9 @@
 ﻿using System.Net;
 using DustInTheWind.UrlDump.Ports.WebAccess;
 
-namespace DustInTheWind.UrlDump.WebAccess
+namespace DustInTheWind.UrlDump.Adapters.WebAccess
 {
-    public class WebFileProvider : IWebFileProvider
+    public class Web : IWeb
     {
         public void GetFile(string url, string destinationFilePath)
         {

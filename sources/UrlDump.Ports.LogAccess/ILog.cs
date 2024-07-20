@@ -16,7 +16,7 @@
 
 namespace DustInTheWind.UrlDump.Ports.LogAccess;
 
-public interface ILogFile
+public interface ILog
 {
     void Write(string text);
 

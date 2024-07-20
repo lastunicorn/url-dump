@@ -16,7 +16,7 @@
 
 using Newtonsoft.Json;
 
-namespace DustInTheWind.UrlDump.DataAccess;
+namespace DustInTheWind.UrlDump.Adapters.DataAccess;
 
 internal class JJob
 {

@@ -14,9 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+using DustInTheWind.ConsoleTools;
+using System.Diagnostics;
 using DustInTheWind.ConsoleTools.Commando;
+using DustInTheWind.ConsoleTools.Controls.Spinners;
 using DustInTheWind.UrlDump.Application.Retrieve;
 using MediatR;
+using DustInTheWind.ConsoleTools.Controls.Spinners.Templates;
 
 namespace DustInTheWind.UrlDump.Presentation;
 

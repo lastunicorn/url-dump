@@ -1,4 +1,5 @@
-﻿// Copyright (C) 2014-2018 Dust in the Wind
+﻿// URL Dump
+// Copyright (C) 2014-2024 Dust in the Wind
 // 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -13,15 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace DustInTheWind.UrlDump.Domain.RetrievingFiles
-{
-    public class StartSleepEventArgs : EventArgs
-    {
-        public int Milliseconds { get; }
+namespace DustInTheWind.UrlDump.Ports.FileSystemAccess;
 
-        public StartSleepEventArgs(int milliseconds)
-        {
-            Milliseconds = milliseconds;
-        }
-    }
+public interface IFileSystem
+{
+    void EnsureDirectory(string directoryPath);
+
+    bool FileExists(string filePath);
 }

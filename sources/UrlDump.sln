@@ -9,21 +9,29 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Adapters.DataAccess
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Application", "UrlDump.Application\UrlDump.Application.csproj", "{47EAA1DF-D32E-4018-AB59-8F454D7C5198}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Bootstrapper", "UrlDump.Bootstrapper\UrlDump.Bootstrapper.csproj", "{57247C91-1C0B-4456-8CF0-C00BA7DAEF08}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump", "UrlDump\UrlDump.csproj", "{57247C91-1C0B-4456-8CF0-C00BA7DAEF08}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlDump.Presentation", "UrlDump.Presentation\UrlDump.Presentation.csproj", "{E0BE881D-4ED7-4A8A-81DC-E5CC7F453A0E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Presentation", "UrlDump.Presentation\UrlDump.Presentation.csproj", "{E0BE881D-4ED7-4A8A-81DC-E5CC7F453A0E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlDump.Ports.LogAccess", "UrlDump.Ports.LogAccess\UrlDump.Ports.LogAccess.csproj", "{F395B3F3-1669-4320-8C73-AA56F730BFD2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Ports.LogAccess", "UrlDump.Ports.LogAccess\UrlDump.Ports.LogAccess.csproj", "{F395B3F3-1669-4320-8C73-AA56F730BFD2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlDump.Adapters.LogAccess", "UrlDump.Adapters.LogAccess\UrlDump.Adapters.LogAccess.csproj", "{1CD21864-4FB0-4047-8441-01593015FA72}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Adapters.LogAccess", "UrlDump.Adapters.LogAccess\UrlDump.Adapters.LogAccess.csproj", "{1CD21864-4FB0-4047-8441-01593015FA72}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Ports", "Ports", "{7C8BE0B9-2B1D-4B81-8165-53A4C35FD896}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Adapters", "Adapters", "{51CE33DF-C55B-434C-9E16-F0BEBE70CB90}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlDump.Ports.DataAccess", "UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj", "{87FF1495-6FCF-4825-97DA-8EF31B67BCC6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Ports.DataAccess", "UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj", "{87FF1495-6FCF-4825-97DA-8EF31B67BCC6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlDump.Ports.WebAccess", "UrlDump.Ports.WebAccess\UrlDump.Ports.WebAccess.csproj", "{9622D01C-0FE3-4704-93D5-B4B0794AB07D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Ports.WebAccess", "UrlDump.Ports.WebAccess\UrlDump.Ports.WebAccess.csproj", "{9622D01C-0FE3-4704-93D5-B4B0794AB07D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Ports.UserAccess", "UrlDump.Ports.UserAccess\UrlDump.Ports.UserAccess.csproj", "{BCF7A1C0-9F39-4D99-BD0B-D19A7B869BEC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UrlDump.Adapters.UserAccess", "UrlDump.Adapters.UserAccess\UrlDump.Adapters.UserAccess.csproj", "{DCCB8D72-B5DA-4C2D-9731-A3ADCD924BCF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlDump.Adapters.FileSystemAccess", "UrlDump.Adapters.FileSystemAccess\UrlDump.Adapters.FileSystemAccess.csproj", "{83D19FE5-7B08-4FC5-A8E6-F3E0DCB93425}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlDump.Ports.FileSystemAccess", "UrlDump.Ports.FileSystemAccess\UrlDump.Ports.FileSystemAccess.csproj", "{6328BF1D-92A1-47B6-ACCE-44610487425B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -67,6 +75,22 @@ Global
 		{9622D01C-0FE3-4704-93D5-B4B0794AB07D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9622D01C-0FE3-4704-93D5-B4B0794AB07D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9622D01C-0FE3-4704-93D5-B4B0794AB07D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BCF7A1C0-9F39-4D99-BD0B-D19A7B869BEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCF7A1C0-9F39-4D99-BD0B-D19A7B869BEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCF7A1C0-9F39-4D99-BD0B-D19A7B869BEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCF7A1C0-9F39-4D99-BD0B-D19A7B869BEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCCB8D72-B5DA-4C2D-9731-A3ADCD924BCF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCCB8D72-B5DA-4C2D-9731-A3ADCD924BCF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCCB8D72-B5DA-4C2D-9731-A3ADCD924BCF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCCB8D72-B5DA-4C2D-9731-A3ADCD924BCF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{83D19FE5-7B08-4FC5-A8E6-F3E0DCB93425}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{83D19FE5-7B08-4FC5-A8E6-F3E0DCB93425}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{83D19FE5-7B08-4FC5-A8E6-F3E0DCB93425}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{83D19FE5-7B08-4FC5-A8E6-F3E0DCB93425}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6328BF1D-92A1-47B6-ACCE-44610487425B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6328BF1D-92A1-47B6-ACCE-44610487425B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6328BF1D-92A1-47B6-ACCE-44610487425B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6328BF1D-92A1-47B6-ACCE-44610487425B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -78,6 +102,10 @@ Global
 		{1CD21864-4FB0-4047-8441-01593015FA72} = {51CE33DF-C55B-434C-9E16-F0BEBE70CB90}
 		{87FF1495-6FCF-4825-97DA-8EF31B67BCC6} = {7C8BE0B9-2B1D-4B81-8165-53A4C35FD896}
 		{9622D01C-0FE3-4704-93D5-B4B0794AB07D} = {7C8BE0B9-2B1D-4B81-8165-53A4C35FD896}
+		{BCF7A1C0-9F39-4D99-BD0B-D19A7B869BEC} = {7C8BE0B9-2B1D-4B81-8165-53A4C35FD896}
+		{DCCB8D72-B5DA-4C2D-9731-A3ADCD924BCF} = {51CE33DF-C55B-434C-9E16-F0BEBE70CB90}
+		{83D19FE5-7B08-4FC5-A8E6-F3E0DCB93425} = {51CE33DF-C55B-434C-9E16-F0BEBE70CB90}
+		{6328BF1D-92A1-47B6-ACCE-44610487425B} = {7C8BE0B9-2B1D-4B81-8165-53A4C35FD896}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {95A7639E-86A0-4D5C-BB5C-AB8A54D50EC4}

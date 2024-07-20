@@ -17,7 +17,7 @@
 using DustInTheWind.UrlDump.Ports.DataAccess;
 using Newtonsoft.Json;
 
-namespace DustInTheWind.UrlDump.DataAccess;
+namespace DustInTheWind.UrlDump.Adapters.DataAccess;
 
 public class JobRepository : IJobRepository
 {

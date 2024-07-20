@@ -1,12 +1,14 @@
 ﻿{
-  "baseDirectory": "\\\\192.168.1.12\\alez\\library\\games\\KrazyDad",
+  "baseDirectory": "KrazyDad",
   "tasks": [
 
     {
       "urlTemplate": "https://krazydad.com/slitherlink/sfiles/sl_variety_b{0:000}.pdf",
       "destinationDirectory": "Variety Slitherlink/Variety",
       "startIndex": 1,
-      "endIndex": 100
+      "endIndex": 100,
+      "minSleep":  1000,
+      "maxSleep":  3000
     },
     {
       "urlTemplate": "https://krazydad.com/slitherlink/sfiles/sl_penrose_b{0:000}.pdf",
