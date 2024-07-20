@@ -28,13 +28,13 @@ using MediatR.Extensions.Autofac.DependencyInjection.Builder;
 
 namespace DustInTheWind.UrlDump.Bootstrapper;
 
-internal static class ServicesSetup
+internal static class DependenciesSetup
 {
-    public static void Run(ContainerBuilder containerBuilder)
+    public static void ConfigureContainer(ContainerBuilder containerBuilder)
     {
         containerBuilder.RegisterType<JobRepository>().As<IJobRepository>();
         containerBuilder.RegisterType<LogFile>().As<ILogFile>();
-        containerBuilder.RegisterType<WebFileProvider>().As<IWebFileProvider>();
+        containerBuilder.RegisterType<WebFileProvider>().As<IWebFileProvider>().InstancePerLifetimeScope();
 
         containerBuilder.RegisterType<RetrieveFilesCommand>().AsSelf();
 

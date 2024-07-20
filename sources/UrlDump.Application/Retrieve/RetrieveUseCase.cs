@@ -26,6 +26,10 @@ using MediatR;
 
 namespace DustInTheWind.UrlDump.Application.Retrieve;
 
+// todo: Move presentation code from this class into the Presentation component.
+
+
+
 internal class RetrieveUseCase : IRequestHandler<RetrieveRequest>
 {
     private readonly IJobRepository jobRepository;

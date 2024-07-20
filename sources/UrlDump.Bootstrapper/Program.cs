@@ -28,24 +28,34 @@ internal static class Program
     {
         try
         {
-            ApplicationHeader applicationHeader = new();
-            applicationHeader.Display();
-
             ConsoleTools.Commando.Application application = ApplicationBuilder.Create()
-                .ConfigureServices(ServicesSetup.Run)
+                .ConfigureServices(DependenciesSetup.ConfigureContainer)
                 .RegisterCommandsFrom(typeof(RetrieveFilesCommand).Assembly)
                 .HandleExceptions(HandleApplicationException)
                 .Build();
 
+            application.Ended += HandleApplicationEnded;
+            application.Starting += HandleApplicationStarting;
+
             await application.RunAsync(args);
 
-            CustomConsole.WriteLine();
-            CustomConsole.WriteLineSuccess("All Done!");
         }
         catch (Exception ex)
         {
             CustomConsole.WriteError(ex);
         }
+    }
+
+    private static void HandleApplicationStarting(object sender, EventArgs e)
+    {
+        ApplicationHeader applicationHeader = new();
+        applicationHeader.Display();
+    }
+
+    private static void HandleApplicationEnded(object sender, EventArgs e)
+    {
+        CustomConsole.WriteLine();
+        CustomConsole.WriteLineSuccess("All Done!");
     }
 
     private static void HandleApplicationException(object sender, UnhandledApplicationExceptionEventArgs e)
