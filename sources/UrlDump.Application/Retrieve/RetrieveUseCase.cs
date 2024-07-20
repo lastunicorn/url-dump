@@ -88,6 +88,7 @@ internal class RetrieveUseCase : IRequestHandler<RetrieveRequest>
                     Thread.Sleep(100);
                 }
 
+                AnnounceUpdateSleeping(100);
                 AnnounceEndSleeping();
             }
 
