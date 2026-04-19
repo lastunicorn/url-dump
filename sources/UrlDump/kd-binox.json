@@ -1,7 +1,8 @@
 ﻿{
-  "baseDirectory": "\\\\192.168.1.12\\alez\\library\\games\\KrazyDad",
+  "baseDirectory": "/nfs/YubabaAlez/library/games/KrazyDad",
+  "minSleep": 100,
+  "maxSleep": 200,
   "tasks": [
-
     {
       "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_6x6_EZ_v1_4pp_b{0}.pdf",
       "destinationDirectory": "Binox/6x6/vol1/01 - easy",
@@ -26,7 +27,6 @@
       "startIndex": 1,
       "endIndex": 100
     },
-
     {
       "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_6x6_EZ_v2_4pp_b{0}.pdf",
       "destinationDirectory": "Binox/6x6/vol2/01 - easy",
@@ -51,9 +51,6 @@
       "startIndex": 1,
       "endIndex": 100
     },
-
-
-
     {
       "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_12x12_NV_v1_2pp_b{0}.pdf",
       "destinationDirectory": "Binox/12x12/vol1/01 - novice",
@@ -72,7 +69,6 @@
       "startIndex": 1,
       "endIndex": 100
     },
-
     {
       "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_12x12_NV_v2_2pp_b{0}.pdf",
       "destinationDirectory": "Binox/12x12/vol2/01 - novice",
@@ -91,9 +87,6 @@
       "startIndex": 1,
       "endIndex": 100
     },
-
-
-
     {
       "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_14x14_NV_v1_2pp_b{0}.pdf",
       "destinationDirectory": "Binox/14x14/vol1/01 - novice",
@@ -112,7 +105,6 @@
       "startIndex": 1,
       "endIndex": 100
     },
-
     {
       "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_14x14_NV_v2_2pp_b{0}.pdf",
       "destinationDirectory": "Binox/14x14/vol2/01 - novice",
@@ -131,6 +123,5 @@
       "startIndex": 1,
       "endIndex": 100
     }
-
   ]
 }
