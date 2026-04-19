@@ -1,0 +1,11 @@
+<Project>
+
+    <PropertyGroup>
+        <Version>1.0.1.0</Version>
+        <Product>URL Dump</Product>
+        <Company>Dust in the Wind</Company>
+        <Copyright>Copyright © 2014-2026 Dust in the Wind</Copyright>
+        <Authors />
+    </PropertyGroup>
+
+</Project>

@@ -34,14 +34,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\UrlDump.Adapters.FileSystemAccess\UrlDump.Adapters.FileSystemAccess.csproj" />
-        <ProjectReference Include="..\UrlDump.Adapters.LogAccess\UrlDump.Adapters.LogAccess.csproj" />
-        <ProjectReference Include="..\UrlDump.Adapters.DataAccess\UrlDump.Adapters.DataAccess.csproj" />
-        <ProjectReference Include="..\UrlDump.Adapters.UserAccess\UrlDump.Adapters.UserAccess.csproj" />
-        <ProjectReference Include="..\UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj" />
-        <ProjectReference Include="..\UrlDump.Ports.WebAccess\UrlDump.Ports.WebAccess.csproj" />
-        <ProjectReference Include="..\UrlDump.Presentation\UrlDump.Presentation.csproj" />
-        <ProjectReference Include="..\UrlDump.Adapters.WebAccess\UrlDump.Adapters.WebAccess.csproj" />
+        <ProjectReference Include="..\UrlDump.Adapters.FileSystemAccess\UrlDump.Adapters.FileSystemAccess.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Adapters.LogAccess\UrlDump.Adapters.LogAccess.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Adapters.DataAccess\UrlDump.Adapters.DataAccess.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Adapters.UserAccess\UrlDump.Adapters.UserAccess.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Application\UrlDump.Application.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Ports.FileSystemAccess\UrlDump.Ports.FileSystemAccess.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Ports.LogAccess\UrlDump.Ports.LogAccess.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Ports.UserAccess\UrlDump.Ports.UserAccess.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Ports.WebAccess\UrlDump.Ports.WebAccess.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Presentation\UrlDump.Presentation.csproj" PrivateAssets="All" />
+        <ProjectReference Include="..\UrlDump.Adapters.WebAccess\UrlDump.Adapters.WebAccess.csproj" PrivateAssets="All" />
     </ItemGroup>
 
     <ItemGroup>

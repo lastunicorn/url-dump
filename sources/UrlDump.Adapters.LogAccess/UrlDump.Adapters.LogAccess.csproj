@@ -26,7 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\UrlDump.Ports.LogAccess\UrlDump.Ports.LogAccess.csproj" />
+        <ProjectReference Include="..\UrlDump.Ports.LogAccess\UrlDump.Ports.LogAccess.csproj" PrivateAssets="All" />
     </ItemGroup>
 
 </Project>
