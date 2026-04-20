@@ -27,10 +27,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Autofac" Version="8.1.0" />
         <PackageReference Include="ConsoleTools" Version="1.2.1" />
-        <PackageReference Include="ConsoleTools.Commando.Setup.Autofac" Version="2.1.0" />
-        <PackageReference Include="RequestR.Extensions.Autofac" Version="2.0.0" />
+        <PackageReference Include="ConsoleTools.Commando.Setup.Microsoft" Version="2.1.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+        <PackageReference Include="RequestR.Extensions.Microsoft.DependencyInjection" Version="2.1.0" />
     </ItemGroup>
 
     <ItemGroup>

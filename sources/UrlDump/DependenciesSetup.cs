@@ -1,4 +1,4 @@
-﻿using Autofac;
+﻿using Microsoft.Extensions.DependencyInjection;
 using DustInTheWind.UrlDump.Adapters.DataAccess;
 using DustInTheWind.UrlDump.Adapters.FileSystemAccess;
 using DustInTheWind.UrlDump.Adapters.LogAccess;
@@ -11,22 +11,22 @@ using DustInTheWind.UrlDump.Ports.LogAccess;
 using DustInTheWind.UrlDump.Ports.UserAccess;
 using DustInTheWind.UrlDump.Ports.WebAccess;
 using DustInTheWind.UrlDump.Presentation;
-using DustInTheWind.RequestR.Extensions.Autofac;
+using DustInTheWind.RequestR.Extensions.Microsoft.DependencyInjection;
 
 namespace DustInTheWind.UrlDump;
 
 internal static class DependenciesSetup
 {
-    public static void ConfigureContainer(ContainerBuilder containerBuilder)
+    public static void ConfigureContainer(IServiceCollection services)
     {
-        containerBuilder.RegisterType<JobRepository>().As<IJobRepository>().InstancePerLifetimeScope();
-        containerBuilder.RegisterType<Log>().As<ILog>().InstancePerLifetimeScope();
-        containerBuilder.RegisterType<Web>().As<IWeb>().InstancePerLifetimeScope();
-        containerBuilder.RegisterType<DumpDisplay>().As<IDumpDisplay>().InstancePerLifetimeScope();
-        containerBuilder.RegisterType<FileSystem>().As<IFileSystem>().InstancePerLifetimeScope();
+        services.AddScoped<IJobRepository, JobRepository>();
+        services.AddScoped<ILog, Log>();
+        services.AddScoped<IWeb, Web>();
+        services.AddScoped<IDumpDisplay, DumpDisplay>();
+        services.AddScoped<IFileSystem, FileSystem>();
 
-        containerBuilder.RegisterType<RetrieveFilesCommand>().AsSelf();
+        services.AddTransient<RetrieveFilesCommand>();
 
-        containerBuilder.RegisterUseCaseEngine(options => options.AddFromAssemblyContaining<RetrieveRequest>());
+        services.AddUseCaseEngine(options => options.AddFromAssemblyContaining<RetrieveRequest>());
     }
 }
