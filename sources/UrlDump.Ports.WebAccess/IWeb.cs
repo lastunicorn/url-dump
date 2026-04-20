@@ -2,5 +2,5 @@
 
 public interface IWeb
 {
-    void GetFile(string url, string destinationFilePath);
+    Task GetFile(string url, string destinationFilePath);
 }

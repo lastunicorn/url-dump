@@ -26,7 +26,7 @@ internal class RetrieveUseCase : IUseCase<RetrieveRequest>
         this.fileSystem = fileSystem ?? throw new ArgumentNullException(nameof(fileSystem));
     }
     
-    public Task Execute(RetrieveRequest request, CancellationToken cancellationToken)
+    public async Task Execute(RetrieveRequest request, CancellationToken cancellationToken)
     {
         try
         {
@@ -34,9 +34,7 @@ internal class RetrieveUseCase : IUseCase<RetrieveRequest>
                 .SelectMany(x=> x.GenerateInstances());
     
             foreach (JobInstance jobInstance in jobInstances)
-                RunJob(jobInstance);
-    
-            return Task.CompletedTask;
+                await RunJob(jobInstance);
         }
         catch (Exception ex)
         {
@@ -45,7 +43,7 @@ internal class RetrieveUseCase : IUseCase<RetrieveRequest>
         }
     }
 
-    private void RunJob(JobInstance jobInstance)
+    private async Task RunJob(JobInstance jobInstance)
     {
         EnsureDirectory(jobInstance);
 
@@ -56,7 +54,7 @@ internal class RetrieveUseCase : IUseCase<RetrieveRequest>
         }
     
         Sleep(jobInstance.SleepMilliseconds);
-        DownloadFile(jobInstance);
+        await DownloadFile(jobInstance);
     }
 
     private void EnsureDirectory(JobInstance jobInstance)
@@ -97,7 +95,7 @@ internal class RetrieveUseCase : IUseCase<RetrieveRequest>
         dumpDisplay.EndSleeping();
     }
 
-    private void DownloadFile(JobInstance jobInstance)
+    private async Task DownloadFile(JobInstance jobInstance)
     {
         dumpDisplay.DownloadingFile(new DownloadingFileInfo
         {
@@ -107,7 +105,7 @@ internal class RetrieveUseCase : IUseCase<RetrieveRequest>
 
         try
         {
-            web.GetFile(jobInstance.SourceUrl, jobInstance.DestinationFilePath);
+            await web.GetFile(jobInstance.SourceUrl, jobInstance.DestinationFilePath);
             log.Write($"Downloaded file: {jobInstance.SourceUrl} -> {jobInstance.DestinationFilePath}");
     
             dumpDisplay.DownloadedFile(new DownloadedFileInfo
