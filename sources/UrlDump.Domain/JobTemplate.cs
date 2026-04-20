@@ -16,7 +16,7 @@
 
 namespace DustInTheWind.UrlDump.Ports.DataAccess;
 
-public class Job
+public class JobTemplate
 {
     public string UrlTemplate { get; set; }
 
@@ -35,5 +35,25 @@ public class Job
     public IEnumerable<int> EnumerateIndexes()
     {
         return Enumerable.Range(StartIndex, EndIndex - StartIndex + 1);
+    }
+
+    public IEnumerable<JobInstance> GenerateInstances()
+    {
+        return Enumerable.Range(StartIndex, EndIndex - StartIndex + 1)
+            .Select(x =>
+            {
+                string sourceUrl = string.Format(UrlTemplate, x);
+                string fileName = Path.GetFileName(sourceUrl);
+                string destinationFilePath = Path.Combine(DestinationDirectory, fileName);
+
+                return new JobInstance
+                {
+                    SourceUrl = sourceUrl,
+                    DestinationFilePath = destinationFilePath,
+                    SleepMilliseconds = AllowSleep
+                        ? Random.Shared.Next(MinSleep, MaxSleep)
+                        : 0
+                };
+            });
     }
 }

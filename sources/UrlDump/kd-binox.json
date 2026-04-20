@@ -100,6 +100,198 @@
       "endIndex": 100
     },
     {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_EZ_v1_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol1/01 - easy",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_NV_v1_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol1/02 - novice",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_CH_v1_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol1/03 - challenging",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_TF_v1_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol1/04 - tough",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_EZ_v2_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol2/01 - easy",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_NV_v2_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol2/02 - novice",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_CH_v2_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol2/03 - challenging",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_TF_v2_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol2/04 - tough",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_EZ_v3_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol3/01 - easy",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_NV_v3_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol3/02 - novice",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_CH_v3_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol3/03 - challenging",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_TF_v3_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol3/04 - tough",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_EZ_v4_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol4/01 - easy",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_NV_v4_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol4/02 - novice",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_CH_v4_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol4/03 - challenging",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_8x8_TF_v4_4pp_b{0}.pdf",
+      "destinationDirectory": "8x8/vol4/04 - tough",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_EZ_v1_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol1/01 - easy",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_NV_v1_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol1/02 - novice",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_CH_v1_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol1/03 - challenging",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_TF_v1_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol1/04 - tough",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_EZ_v2_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol2/01 - easy",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_NV_v2_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol2/02 - novice",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_CH_v2_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol2/03 - challenging",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_TF_v2_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol2/04 - tough",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_EZ_v3_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol3/01 - easy",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_NV_v3_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol3/02 - novice",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_CH_v3_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol3/03 - challenging",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_TF_v3_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol3/04 - tough",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_EZ_v4_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol4/01 - easy",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_NV_v4_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol4/02 - novice",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_CH_v4_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol4/03 - challenging",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
+      "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_10x10_TF_v4_4pp_b{0}.pdf",
+      "destinationDirectory": "10x10/vol4/04 - tough",
+      "startIndex": 1,
+      "endIndex": 100
+    },
+    {
       "urlTemplate": "https://krazydad.com/binox/sfiles/BINOX_12x12_NV_v1_2pp_b{0}.pdf",
       "destinationDirectory": "12x12/vol1/01 - novice",
       "startIndex": 1,

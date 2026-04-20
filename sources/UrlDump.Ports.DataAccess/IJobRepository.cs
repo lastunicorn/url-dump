@@ -18,5 +18,5 @@ namespace DustInTheWind.UrlDump.Ports.DataAccess;
 
 public interface IJobRepository
 {
-    IEnumerable<Job> GetAll(string location);
+    IEnumerable<JobTemplate> GetAll(string location);
 }

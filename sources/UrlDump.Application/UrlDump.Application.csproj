@@ -31,6 +31,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\UrlDump.Domain\UrlDump.Domain.csproj" PrivateAssets="All" />
         <ProjectReference Include="..\UrlDump.Ports.DataAccess\UrlDump.Ports.DataAccess.csproj" PrivateAssets="All" />
         <ProjectReference Include="..\UrlDump.Ports.FileSystemAccess\UrlDump.Ports.FileSystemAccess.csproj" PrivateAssets="All" />
         <ProjectReference Include="..\UrlDump.Ports.LogAccess\UrlDump.Ports.LogAccess.csproj" PrivateAssets="All" />

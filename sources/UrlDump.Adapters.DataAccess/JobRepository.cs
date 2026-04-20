@@ -21,7 +21,7 @@ namespace DustInTheWind.UrlDump.Adapters.DataAccess;
 
 public class JobRepository : IJobRepository
 {
-    public IEnumerable<Job> GetAll(string location)
+    public IEnumerable<JobTemplate> GetAll(string location)
     {
         string json = File.ReadAllText(location);
         JProject jProject = JsonConvert.DeserializeObject<JProject>(json);
@@ -39,7 +39,7 @@ public class JobRepository : IJobRepository
             else
                 destinationDirectory = job.DestinationDirectory;
 
-            yield return new Job
+            yield return new JobTemplate
             {
                 UrlTemplate = job.UrlTemplate,
                 StartIndex = job.StartIndex,

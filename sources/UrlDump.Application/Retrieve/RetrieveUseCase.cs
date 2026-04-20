@@ -40,17 +40,17 @@ internal class RetrieveUseCase : IRequestHandler<RetrieveRequest>
         this.dumpDisplay = dumpDisplay ?? throw new ArgumentNullException(nameof(dumpDisplay));
         this.fileSystem = fileSystem ?? throw new ArgumentNullException(nameof(fileSystem));
     }
-
+    
     public Task Handle(RetrieveRequest request, CancellationToken cancellationToken)
     {
         try
         {
-            IEnumerable<JobExecution> jobExecutions = jobRepository.GetAll(request.ConfigFileName)
-                .Select(x => new JobExecution(x));
-
-            foreach (JobExecution jobExecution in jobExecutions)
-                Run(jobExecution);
-
+            IEnumerable<JobInstance> jobInstances = jobRepository.GetAll(request.ConfigFileName)
+                .SelectMany(x=> x.GenerateInstances());
+    
+            foreach (JobInstance jobInstance in jobInstances)
+                RunJob(jobInstance);
+    
             return Task.CompletedTask;
         }
         catch (Exception ex)
@@ -60,101 +60,87 @@ internal class RetrieveUseCase : IRequestHandler<RetrieveRequest>
         }
     }
 
-    private void Run(JobExecution jobExecution)
+    private void RunJob(JobInstance jobInstance)
     {
-        while (jobExecution.MoveNext())
+        EnsureDirectory(jobInstance);
+
+        if (fileSystem.FileExists(jobInstance.DestinationFilePath))
         {
-            fileSystem.EnsureDirectory(jobExecution.DestinationDirectory);
-
-            if (fileSystem.FileExists(jobExecution.DestinationFilePath))
-            {
-                log.Write($"Skip file: {jobExecution.SourceUrl} -> {jobExecution.DestinationFilePath}");
-
-                AnnounceSkipEvent(jobExecution);
-                continue;
-            }
-
-            if (jobExecution.SleepMilliseconds > 0)
-            {
-                AnnounceStartSleeping(jobExecution.SleepMilliseconds);
-
-                Stopwatch stopwatch = Stopwatch.StartNew();
-
-                while (stopwatch.ElapsedMilliseconds < jobExecution.SleepMilliseconds)
-                {
-                    int progress = (int)(stopwatch.ElapsedMilliseconds * 100 / jobExecution.SleepMilliseconds);
-                    AnnounceUpdateSleeping(progress);
-
-                    Thread.Sleep(100);
-                }
-
-                AnnounceUpdateSleeping(100);
-                AnnounceEndSleeping();
-            }
-
-            AnnounceDownloadingFile(jobExecution);
-
-            try
-            {
-                web.GetFile(jobExecution.SourceUrl, jobExecution.DestinationFilePath);
-                log.Write($"Downloaded file: {jobExecution.SourceUrl} -> {jobExecution.DestinationFilePath}");
-
-                AnnounceDownloadedFile(jobExecution);
-            }
-            catch (Exception ex)
-            {
-                AnnounceDownloadedFile(jobExecution, ex);
-                throw;
-            }
+            Skip(jobInstance);
+            return;
         }
+    
+        Sleep(jobInstance.SleepMilliseconds);
+        DownloadFile(jobInstance);
     }
 
-    private void AnnounceSkipEvent(JobExecution jobExecution)
+    private void EnsureDirectory(JobInstance jobInstance)
     {
-        SkipFileInfo skipFileInfo = new()
+        string destinationDirectory = Path.GetDirectoryName(jobInstance.DestinationFilePath);
+        fileSystem.EnsureDirectory(destinationDirectory);
+    }
+
+    private void Skip(JobInstance jobInstance)
+    {
+        log.Write($"Skip file: {jobInstance.SourceUrl} -> {jobInstance.DestinationFilePath}");
+
+        dumpDisplay.SkipFile(new SkipFileInfo
         {
-            SourceUrl = jobExecution.SourceUrl,
-            DestinationFilePath = jobExecution.DestinationFilePath
-        };
-
-        dumpDisplay.SkipFile(skipFileInfo);
+            SourceUrl = jobInstance.SourceUrl,
+            DestinationFilePath = jobInstance.DestinationFilePath
+        });
     }
 
-    private void AnnounceStartSleeping(int millisecondsTimeout)
+    private void Sleep(int sleepMilliseconds)
     {
-        dumpDisplay.StartSleeping(millisecondsTimeout);
-    }
-
-    private void AnnounceUpdateSleeping(int progressPercentage)
-    {
-        dumpDisplay.UpdateSleeping(progressPercentage);
-    }
-
-    private void AnnounceEndSleeping()
-    {
+        if (sleepMilliseconds <= 0)
+            return;
+        
+        dumpDisplay.StartSleeping(sleepMilliseconds);
+    
+        Stopwatch stopwatch = Stopwatch.StartNew();
+    
+        while (stopwatch.ElapsedMilliseconds < sleepMilliseconds)
+        {
+            int progress = (int)(stopwatch.ElapsedMilliseconds * 100 / sleepMilliseconds);
+            dumpDisplay.UpdateSleeping(progress);
+    
+            Thread.Sleep(100);
+        }
+    
+        dumpDisplay.UpdateSleeping(100);
         dumpDisplay.EndSleeping();
     }
 
-    private void AnnounceDownloadingFile(JobExecution jobExecution)
+    private void DownloadFile(JobInstance jobInstance)
     {
-        DownloadingFileInfo downloadingFileInfo = new()
+        dumpDisplay.DownloadingFile(new DownloadingFileInfo
         {
-            SourceUrl = jobExecution.SourceUrl,
-            DestinationFilePath = jobExecution.DestinationFilePath
-        };
+            SourceUrl = jobInstance.SourceUrl,
+            DestinationFilePath = jobInstance.DestinationFilePath
+        });
 
-        dumpDisplay.DownloadingFile(downloadingFileInfo);
-    }
-
-    private void AnnounceDownloadedFile(JobExecution jobExecution, Exception ex = null)
-    {
-        DownloadedFileInfo downloadedFileInfo = new()
+        try
         {
-            SourceUrl = jobExecution.SourceUrl,
-            DestinationFilePath = jobExecution.DestinationFilePath,
-            Exception = ex
-        };
-
-        dumpDisplay.DownloadedFile(downloadedFileInfo);
+            web.GetFile(jobInstance.SourceUrl, jobInstance.DestinationFilePath);
+            log.Write($"Downloaded file: {jobInstance.SourceUrl} -> {jobInstance.DestinationFilePath}");
+    
+            dumpDisplay.DownloadedFile(new DownloadedFileInfo
+            {
+                SourceUrl = jobInstance.SourceUrl,
+                DestinationFilePath = jobInstance.DestinationFilePath,
+                Exception = null
+            });
+        }
+        catch (Exception ex)
+        {
+            dumpDisplay.DownloadedFile(new DownloadedFileInfo
+            {
+                SourceUrl = jobInstance.SourceUrl,
+                DestinationFilePath = jobInstance.DestinationFilePath,
+                Exception = ex
+            });
+            throw;
+        }
     }
 }
