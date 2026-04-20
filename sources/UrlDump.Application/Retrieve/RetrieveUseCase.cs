@@ -5,11 +5,11 @@ using DustInTheWind.UrlDump.Ports.FileSystemAccess;
 using DustInTheWind.UrlDump.Ports.LogAccess;
 using DustInTheWind.UrlDump.Ports.UserAccess;
 using DustInTheWind.UrlDump.Ports.WebAccess;
-using MediatR;
+using DustInTheWind.RequestR;
 
 namespace DustInTheWind.UrlDump.Application.Retrieve;
 
-internal class RetrieveUseCase : IRequestHandler<RetrieveRequest>
+internal class RetrieveUseCase : IUseCase<RetrieveRequest>
 {
     private readonly IJobRepository jobRepository;
     private readonly ILog log;
@@ -26,7 +26,7 @@ internal class RetrieveUseCase : IRequestHandler<RetrieveRequest>
         this.fileSystem = fileSystem ?? throw new ArgumentNullException(nameof(fileSystem));
     }
     
-    public Task Handle(RetrieveRequest request, CancellationToken cancellationToken)
+    public Task Execute(RetrieveRequest request, CancellationToken cancellationToken)
     {
         try
         {

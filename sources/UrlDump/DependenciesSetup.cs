@@ -11,8 +11,7 @@ using DustInTheWind.UrlDump.Ports.LogAccess;
 using DustInTheWind.UrlDump.Ports.UserAccess;
 using DustInTheWind.UrlDump.Ports.WebAccess;
 using DustInTheWind.UrlDump.Presentation;
-using MediatR.Extensions.Autofac.DependencyInjection;
-using MediatR.Extensions.Autofac.DependencyInjection.Builder;
+using DustInTheWind.RequestR.Extensions.Autofac;
 
 namespace DustInTheWind.UrlDump;
 
@@ -28,10 +27,6 @@ internal static class DependenciesSetup
 
         containerBuilder.RegisterType<RetrieveFilesCommand>().AsSelf();
 
-        MediatRConfiguration mediatRConfiguration = MediatRConfigurationBuilder.Create(typeof(RetrieveRequest).Assembly)
-            .WithAllOpenGenericHandlerTypesRegistered()
-            .Build();
-
-        containerBuilder.RegisterMediatR(mediatRConfiguration);
+        containerBuilder.RegisterUseCaseEngine(options => options.AddFromAssemblyContaining<RetrieveRequest>());
     }
 }

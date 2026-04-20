@@ -1,20 +1,20 @@
 ﻿using DustInTheWind.ConsoleTools.Commando;
+using DustInTheWind.RequestR;
 using DustInTheWind.UrlDump.Application.Retrieve;
-using MediatR;
 
 namespace DustInTheWind.UrlDump.Presentation;
 
 [AnonymousCommand]
 public class RetrieveFilesCommand : IConsoleCommand
 {
-    private readonly IMediator mediator;
+    private readonly RequestBus requestBus;
 
     [AnonymousParameter(Order = 1)]
     public string ConfigFileName { get; set; }
 
-    public RetrieveFilesCommand(IMediator mediator)
+    public RetrieveFilesCommand(RequestBus requestBus)
     {
-        this.mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
+        this.requestBus = requestBus ?? throw new ArgumentNullException(nameof(requestBus));
     }
 
     public async Task Execute()
@@ -26,6 +26,6 @@ public class RetrieveFilesCommand : IConsoleCommand
             ConfigFileName = ConfigFileName
         };
 
-        await mediator.Send(request);
+        await requestBus.SendAsync(request);
     }
 }

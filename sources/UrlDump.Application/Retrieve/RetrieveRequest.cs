@@ -1,8 +1,6 @@
-﻿using MediatR;
+﻿namespace DustInTheWind.UrlDump.Application.Retrieve;
 
-namespace DustInTheWind.UrlDump.Application.Retrieve;
-
-public class RetrieveRequest : IRequest
+public class RetrieveRequest
 {
     public string ConfigFileName { get; set; }
 }
