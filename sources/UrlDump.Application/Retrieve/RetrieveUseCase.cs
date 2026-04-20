@@ -15,6 +15,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 using System.Diagnostics;
+using DustInTheWind.UrlDump.Domain;
 using DustInTheWind.UrlDump.Ports.DataAccess;
 using DustInTheWind.UrlDump.Ports.FileSystemAccess;
 using DustInTheWind.UrlDump.Ports.LogAccess;
